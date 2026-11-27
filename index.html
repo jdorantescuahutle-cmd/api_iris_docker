@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clasificador Iris</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 20px; background: #111; color: #f4f4f4; }
+    label { display: block; margin-top: 12px; font-size: 14px; }
+    input { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #444; background: #222; color: #fff; box-sizing: border-box; }
+    button { margin-top: 18px; width: 100%; padding: 10px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    #resultado { margin-top: 18px; padding: 12px; border-radius: 6px; background: #1e293b; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <h2>Clasificador de Flores Iris</h2>
+  <form id="irisForm">
+    <label>Sepal Length: <input type="number" step="any" id="sepal_length" value="5.1" required></label>
+    <label>Sepal Width: <input type="number" step="any" id="sepal_width" value="3.5" required></label>
+    <label>Petal Length: <input type="number" step="any" id="petal_length" value="1.4" required></label>
+    <label>Petal Width: <input type="number" step="any" id="petal_width" value="0.2" required></label>
+    <button type="submit">Predecir especie</button>
+  </form>
+  <div id="resultado">Esperando datos...</div>
+  <script>
+    document.getElementById("irisForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        sepal_length: parseFloat(document.getElementById("sepal_length").value),
+        sepal_width: parseFloat(document.getElementById("sepal_width").value),
+        petal_length: parseFloat(document.getElementById("petal_length").value),
+        petal_width: parseFloat(document.getElementById("petal_width").value)
+      };
+      const res = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById("resultado").innerText = "Especie: " + data.especie + " (ID: " + data.clase_id + ")";
+    });
+  </script>
+</body>
+</html>

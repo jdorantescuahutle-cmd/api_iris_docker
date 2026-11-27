@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import joblib
 import numpy as np
@@ -15,7 +16,7 @@ class FlorInput(BaseModel):
 
 @app.get("/")
 def inicio():
-    return {"mensaje": "API de clasificacion Iris activa"}
+    return FileResponse("index.html")
 
 @app.post("/predict")
 def predecir(datos: FlorInput):
